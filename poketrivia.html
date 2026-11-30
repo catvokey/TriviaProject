@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeTrivia</title>
+    <style src="poketrivia.css"></style>
+</head>
+<body>
+    <div id="quiz-section" class="card">
+        <div class="quiz-status-bar">
+            <span id="question-counter">Question 1 of 10</span>
+        </div>
+
+        <h2 id="quiz-heading"></h2>
+
+        <form id="quiz-form">
+            <div class="options">
+            <label class="option-card" for="option-1">
+                <input type="radio" id="option-1" name="trivia-answer" value="1">
+                <span id="option-text-1"></span>
+            </label>
+
+            <label class="option-card" for="option-2">
+                <input type="radio" id="option-2" name="trivia-answer" value="2">
+                <span id="option-text-2"></span>
+            </label>
+
+            <label class="option-card" for="option-3">
+                <input type="radio" id="option-3" name="trivia-answer" value="3">
+                <span id="option-text-3"></span>
+            </label>
+
+            <label class="option-card" for="option-4">
+                <input type="radio" id="option-4" name="trivia-answer" value="4">
+                <span id="option-text-4"></span>
+            </label>
+            </div>
+        <div class="form-actions">
+            <button type="button" id="next-question">Next Question</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="results-section" class="card" hidden>
+        <h2 id="results-heading">Round Complete!</h2>
+        <p id="score-summary" class="score-display">You answered <span id="correct-total"></span> out of 10 questions correctly.</p>
+        <button type="button" id="play-again">Play Again</button>
+    </div>
+
+    <div id="add-question" class="card" hidden>
+        <h2 id="add-heading">Add a New Trivia Question</h2>
+
+            <form id="add-question-form">
+                <div>
+                    <label for="new-question">Question Text</label>
+                    <input type="text" id="new-question" name="new-question" placeholder="Enter your trivia question">
+                </div>
+
+                <div>
+                    <label for="new-option-1">Option A</label>
+                    <input type="text" id="new-option-1" name="new-option-1" placeholder="First possible answer">
+                </div>
+
+                <div>
+                    <label for="new-option-2">Option B</label>
+                    <input type="text" id="new-option-2" name="new-option-2" placeholder="Second possible answer">
+                </div>
+
+                <div>
+                    <label for="new-option-3">Option C</label>
+                    <input type="text" id="new-option-3" name="new-option-3" placeholder="Third possible answer">
+                </div>
+
+                <div>
+                    <label for="new-option-4">Option D</label>
+                    <input type="text" id="new-option-4" name="new-option-4" placeholder="Fourth possible answer">
+                </div>
+
+                <div>
+                    <label for="correct-answer-select">Correct Answer</label>
+                    <select id="correct-answer-select" name="correct-answer-select">
+                        <option value="">-- Select which option is correct --</option>
+                        <option value="1">Option A</option>
+                        <option value="2">Option B</option>
+                        <option value="3">Option C</option>
+                        <option value="4">Option D</option>
+                    </select>
+                </div>
+                <button type="submit">Save Question to Pool</button>
+            </form>
+    </div>
+
+    <button type="button" id="open-add-question">Add a New Question</button>
+</body>
+</html>
