@@ -1,0 +1,33 @@
+// Define the base pool of at least 15 trivia questions
+
+// Load any user-submitted questions saved in localStorage when the website opens
+
+// Merge default questions and localStorage questions into the active pool of available trivia questions
+
+// Start or reset a new trivia playthrough
+
+// Randomly select 10 unique questions from the available pool so no question repeats during a single playthrough
+
+// Display the current question and its possible answer choices
+
+// Handle user answer selection: check if the chosen answer matches the correct answer and update the score
+
+// Advance to the next question or transition to the end of game once all 10 questions are answered
+
+// Display the final score showing how many of the 10 questions the user answered correctly
+
+// Show (or enable) the "Play Again" button
+
+// Handle "Play Again" click to reset state and start a fresh 10-question round without repeating prior round logic
+
+// Listen for form submission when a user adds a new trivia question
+
+// Validate all form inputs
+
+// Display a validation error message if any required fields are incomplete, or save the new question if valid
+
+// Append the new question to localStorage and update the available question pool in memory
+
+// Clear/reset the form after a successful submission
+
+// DOM content loaded
