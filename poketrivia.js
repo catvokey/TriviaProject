@@ -31,29 +31,55 @@ function startNewGame() {
     score = 0;
     currentQuestionIndex = 0;
     roundQuestions = getRandomQuestions(availableQuestions, questionsPerRound);
-
+    displayCurrentQuestion();
 }
 
 // Display the current question and its possible answer choices
+function displayCurrentQuestion() {
+    const currentQuestion = document.createElement("p");
+    currentQuestion.textContent = roundQuestions[currentQuestionIndex].question;
+    quizSection.appendChild(currentQuestion);
+
+    const optionA = getElement("#option-text-1");
+    const optionB = getElement("#option-text-2");
+    const optionC = getElement("#option-text-3");
+    const optionD = getElement("#option-text-4");
+
+    optionA.textContent = roundQuestions[currentQuestionIndex].options[0];
+    optionB.textContent = roundQuestions[currentQuestionIndex].options[1];
+    optionC.textContent = roundQuestions[currentQuestionIndex].options[2];
+    optionD.textContent = roundQuestions[currentQuestionIndex].options[3];
+}
 
 // Handle user answer selection: check if the chosen answer matches the correct answer and update the score
 
+
+
 // Advance to the next question or transition to the end of game once all 10 questions are answered
+
 
 // Display the final score showing how many of the 10 questions the user answered correctly
 
+
 // Show (or enable) the "Play Again" button
+
 
 // Handle "Play Again" click to reset state and start a fresh 10-question round without repeating prior round logic
 
+
 // Listen for form submission when a user adds a new trivia question
+
 
 // Validate all form inputs
 
+
 // Display a validation error message if any required fields are incomplete, or save the new question if valid
+
 
 // Append the new question to localStorage and update the available question pool in memory
 
+
 // Clear/reset the form after a successful submission
+
 
 // DOM content loaded
