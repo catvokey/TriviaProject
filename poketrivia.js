@@ -1,11 +1,14 @@
-"use strict";
-
 const getElement = selector => document.querySelector(selector);
 
-import { base_questions } from "./questions";
+import { base_questions } from "./questions.js";
 
 const resultsSection = getElement("#results-section");
 const quizSection = getElement("#quiz-section");
+const quizHeading = getElement("#quiz-heading");
+
+let currentQuestionIndex = 0;
+let score = 0;
+let roundQuestions = [];
 
 // Load any user-submitted questions saved in localStorage when the website opens
 
@@ -16,8 +19,8 @@ const quizSection = getElement("#quiz-section");
 
 const questionsPerRound = 10;
 
-function getRandomQuestions(pool, count = questionsPerRound) {
-    const shuffled = [...pool];
+function getRandomQuestions(base_questions, count = questionsPerRound) {
+    const shuffled = [...base_questions];
 
     for (let i = shuffled.length - 1; i > 0; i--){
         const randomIndex = Math.floor(Math.random() * (i + 1));
@@ -30,32 +33,39 @@ function getRandomQuestions(pool, count = questionsPerRound) {
 function startNewGame() {
     score = 0;
     currentQuestionIndex = 0;
-    roundQuestions = getRandomQuestions(availableQuestions, questionsPerRound);
+    roundQuestions = getRandomQuestions(base_questions, questionsPerRound);
     displayCurrentQuestion();
 }
 
 // Display the current question and its possible answer choices
 function displayCurrentQuestion() {
-    const currentQuestion = document.createElement("p");
-    currentQuestion.textContent = roundQuestions[currentQuestionIndex].question;
-    quizSection.appendChild(currentQuestion);
+    quizHeading.textContent = roundQuestions[currentQuestionIndex].question;
 
     const optionA = getElement("#option-text-1");
     const optionB = getElement("#option-text-2");
     const optionC = getElement("#option-text-3");
     const optionD = getElement("#option-text-4");
+    const questionImg = getElement("#question-img");
 
     optionA.textContent = roundQuestions[currentQuestionIndex].options[0];
     optionB.textContent = roundQuestions[currentQuestionIndex].options[1];
     optionC.textContent = roundQuestions[currentQuestionIndex].options[2];
     optionD.textContent = roundQuestions[currentQuestionIndex].options[3];
+    questionImg.src = roundQuestions[currentQuestionIndex].image;
 }
 
 // Handle user answer selection: check if the chosen answer matches the correct answer and update the score
-
-
+function checkAnswer(selectedOption) {
+    const currentQuestion = roundQuestions[currentQuestionIndex];
+    if (selectedOption === currentQuestion.correctAnswer) {
+        score++;
+    }
+}
 
 // Advance to the next question or transition to the end of game once all 10 questions are answered
+document.addEventListener("click", () => {
+
+});
 
 
 // Display the final score showing how many of the 10 questions the user answered correctly
@@ -66,6 +76,14 @@ function displayCurrentQuestion() {
 
 // Handle "Play Again" click to reset state and start a fresh 10-question round without repeating prior round logic
 
+
+// Show the form for adding a new question when button is clicked
+const addQuestionButton = getElement("#open-add-question");
+
+addQuestionButton.addEventListener("click", () => {
+    const addQuestion = getElement("#add-question");
+    addQuestion.hidden = false;
+});
 
 // Listen for form submission when a user adds a new trivia question
 
@@ -83,3 +101,6 @@ function displayCurrentQuestion() {
 
 
 // DOM content loaded
+document.addEventListener("DOMContentLoaded", () => {
+    startNewGame();
+});
