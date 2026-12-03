@@ -63,19 +63,35 @@ function checkAnswer(selectedOption) {
 }
 
 // Advance to the next question or transition to the end of game once all 10 questions are answered
-document.addEventListener("click", () => {
+const nextButton = getElement("#next-question");
+let questionNum = getElement("#question-num");
 
+
+nextButton.addEventListener("click", () => {
+    if (currentQuestionIndex < roundQuestions.length - 1) {
+        let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
+        checkAnswer(chosenOption.nextElementSibling.textContent);
+        console.log(score);
+        currentQuestionIndex++;
+        questionNum.textContent = `Question ${currentQuestionIndex + 1} of 10`;
+        chosenOption.checked = false;
+        displayCurrentQuestion();
+    } else {
+        checkAnswer(chosenOption.nextElementSibling.textContent);
+        quizSection.hidden = true;
+        resultsSection.hidden = false;
+        const scoreDisplay = getElement("#correct-total");
+        scoreDisplay.textContent = score;
+    }
 });
 
 
-// Display the final score showing how many of the 10 questions the user answered correctly
-
-
-// Show (or enable) the "Play Again" button
-
-
 // Handle "Play Again" click to reset state and start a fresh 10-question round without repeating prior round logic
+const playAgainButton = getElement("#play-again");
 
+playAgainButton.addEventListener("click", () => {
+    startNewGame();
+});
 
 // Show the form for adding a new question when button is clicked
 const addQuestionButton = getElement("#open-add-question");
