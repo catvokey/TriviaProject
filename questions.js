@@ -13,14 +13,14 @@ export const base_questions = [
     question: "What is the max number of Pokémon a trainer can carry in their party? ",
     options: ["4", "6", "8", "5"],
     correctAnswer: "6",
-    image: "./images/pokeballs.png"
+    image: "./images/pokeballs.jpeg"
 },
 {
     id: 3,
     question: "What does the word Pokémon stand for?",
     options: ["Pokey Mans", "Poke a Man", "Polka Monsters", "Pocket Monsters"],
     correctAnswer: "Pocket Monsters",
-    image: "./images/pokemon-logo.png"
+    image: "./images/pokemon-logo.jpg"
 },
 {
     id: 4,
@@ -48,7 +48,7 @@ export const base_questions = [
     question: "Which Pokémon type was introduced in Pokémon X and Y?",
     options: ["Steel", "Dark", "Normal", "Fairy"],
     correctAnswer: "Fairy",
-    image: "./images/fairy-type.png"
+    image: "./images/fairy-type.jpg"
 },
 {
     id: 8,
@@ -69,14 +69,14 @@ export const base_questions = [
     question: "Which Pokémon type is immune to Electric-type attacks?",
     options: ["Ground", "Steel", "Electric", "Fighting"],
     correctAnswer: "Ground",
-    image: "./images/sandslash.png"
+    image: "./images/sandslash.jpg"
 },
 {
     id: 11,
     question: "What year was the first Pokémon game released?",
     options: ["1999", "2001", "1901", "1996"],
     correctAnswer: "1996",
-    image: "./images/calendar.png"
+    image: "./images/calendar.jpg"
 },
 {
     id: 12,
@@ -90,14 +90,14 @@ export const base_questions = [
     question: "What was the first Pokémon designed and added to the games?",
     options: ["Rhydon", "Pikachu", "Charmander", "Ditto"],
     correctAnswer: "Rhydon",
-    image: ".\images\rhydon-silhouette.jpg"
+    image: "./images/rhydon-silhouette.jpg"
 },
 {
     id: 14,
     question: "What is the only Pokémon to have Water/Fire typing?",
     options: ["Reshiram", "Groudon", "Moltres", "Volcanion"],
     correctAnswer: "Volcanion",
-    image: "./images/fire-water.png"
+    image: "./images/fire-water.jpg"
 },
 {
     id: 15,
