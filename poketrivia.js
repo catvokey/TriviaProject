@@ -134,7 +134,6 @@ addQuestionButton.addEventListener("click", () => {
 // Listen for form submission when a user adds a new trivia question
 const submitQuestionButton = getElement("#submit");
 const questionForm = getElement("#add-question-form");
-const clearFormButton = getElement("#clear");
 
 submitQuestionButton.addEventListener("click", () => {
 
@@ -175,6 +174,8 @@ submitQuestionButton.addEventListener("click", () => {
     // Clear/reset the form after a successful submission
     questionForm.reset();
 });
+
+const clearFormButton = getElement("#clear");
 
 clearFormButton.addEventListener("click", () => {
     const errorMessage = getElement("#error-message");
