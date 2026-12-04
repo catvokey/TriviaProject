@@ -176,9 +176,7 @@ submitQuestionButton.addEventListener("click", () => {
     questionForm.reset();
 });
 
-const clearformButton = getElement("#clear");
-
-clearformButton.addEventListener("click", () => {
+clearFormButton.addEventListener("click", () => {
     const errorMessage = getElement("#error-message");
     questionForm.reset();
     errorMessage.textContent = "";
