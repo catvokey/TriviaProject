@@ -93,6 +93,7 @@ nextButton.addEventListener("click", () => {
             currentQuestionIndex++;
             questionNum.textContent = `Question ${currentQuestionIndex + 1} of 10`;
             chosenOption.checked = false;
+            questionError.textContent = "";
             displayCurrentQuestion();
         } else {
             let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
@@ -100,11 +101,12 @@ nextButton.addEventListener("click", () => {
             quizSection.hidden = true;
             resultsSection.hidden = false;
             const scoreDisplay = getElement("#correct-total");
+            questionError.textContent = "";
             scoreDisplay.textContent = score;
         }
     } else {
         //add error message
-
+        questionError.textContent = "Please select a answer before proceeding";
     }
 });
 
@@ -177,7 +179,9 @@ submitQuestionButton.addEventListener("click", () => {
 const clearformButton = getElement("#clear");
 
 clearformButton.addEventListener("click", () => {
+    const errorMessage = getElement("#error-message");
     questionForm.reset();
+    errorMessage.textContent = "";
 });
 
 const closeFormButton = getElement("#close");
