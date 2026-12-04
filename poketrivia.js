@@ -11,14 +11,6 @@ let score = 0;
 let roundQuestions = [];
 
 // Load any user-submitted questions saved in localStorage when the website opens
-/* const testQuestion = [{
-        question: "Which Pokémon is number 001 in the Pokédex?",
-        options: ["Charmander", "Pikachu", "Bulbasaur", "Squirtle"],
-        correctAnswer: "Bulbasaur",
-        image: "./images/bulbasaur-silhouette.png"
-}]; */
-
-// localStorage.setItem("questions", JSON.stringify(testQuestion));
 
 let userQuestions = [];
 
@@ -112,7 +104,7 @@ nextButton.addEventListener("click", () => {
         }
     } else {
         //add error message
-        
+
     }
 });
 
@@ -172,13 +164,19 @@ submitQuestionButton.addEventListener("click", () => {
             formData.get("new-option-4")
         ],
         correctAnswer: formData.get("correct-answer-select"),
-        image: "./images/bulbasaur-silhouette.png" //find new default img
+        image: "./images/default.png"
     };
 
     userQuestions.push(newQuestion);
     localStorage.setItem("questions", JSON.stringify(userQuestions));
 
     // Clear/reset the form after a successful submission
+    questionForm.reset();
+});
+
+const clearformButton = getElement("#clear");
+
+clearformButton.addEventListener("click", () => {
     questionForm.reset();
 });
 
