@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="poketrivia.css">
 </head>
 <body>
+    <h1>PokéTrivia</h1>
     <div id="quiz-section" class="card">
         <div class="quiz-status-bar">
             <span id="question-num">Question 1 of 10</span>
@@ -56,32 +57,32 @@
             <form id="add-question-form">
                 <div>
                     <label for="new-question">Question Text</label>
-                    <input type="text" id="new-question" name="new-question" placeholder="Enter your trivia question">
+                    <input type="text" id="new-question" name="new-question" placeholder="Enter your trivia question" required>
                 </div>
 
                 <div>
                     <label for="new-option-1">Option A</label>
-                    <input type="text" id="new-option-1" name="new-option-1" placeholder="First possible answer">
+                    <input type="text" id="new-option-1" name="new-option-1" placeholder="First possible answer" required>
                 </div>
 
                 <div>
                     <label for="new-option-2">Option B</label>
-                    <input type="text" id="new-option-2" name="new-option-2" placeholder="Second possible answer">
+                    <input type="text" id="new-option-2" name="new-option-2" placeholder="Second possible answer" required>
                 </div>
 
                 <div>
                     <label for="new-option-3">Option C</label>
-                    <input type="text" id="new-option-3" name="new-option-3" placeholder="Third possible answer">
+                    <input type="text" id="new-option-3" name="new-option-3" placeholder="Third possible answer" required>
                 </div>
 
                 <div>
                     <label for="new-option-4">Option D</label>
-                    <input type="text" id="new-option-4" name="new-option-4" placeholder="Fourth possible answer">
+                    <input type="text" id="new-option-4" name="new-option-4" placeholder="Fourth possible answer" required>
                 </div>
 
                 <div>
                     <label for="correct-answer-select">Correct Answer</label>
-                    <select id="correct-answer-select" name="correct-answer-select">
+                    <select id="correct-answer-select" name="correct-answer-select" required>
                         <option value="">-- Select which option is correct --</option>
                         <option value="1">Option A</option>
                         <option value="2">Option B</option>
@@ -89,7 +90,8 @@
                         <option value="4">Option D</option>
                     </select>
                 </div>
-                <button type="submit">Save Question to Pool</button>
+                <button type="button" id="submit">Save Question to Pool</button>
+                <button type="button" id="clear"></button>
             </form>
     </div>
 

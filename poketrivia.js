@@ -77,6 +77,7 @@ nextButton.addEventListener("click", () => {
         chosenOption.checked = false;
         displayCurrentQuestion();
     } else {
+        let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
         checkAnswer(chosenOption.nextElementSibling.textContent);
         quizSection.hidden = true;
         resultsSection.hidden = false;
@@ -102,18 +103,44 @@ addQuestionButton.addEventListener("click", () => {
 });
 
 // Listen for form submission when a user adds a new trivia question
+const submitQuestionButton = getElement("#submit");
+const questionForm = getElement("#add-question-form");
+const clearFormButton = getElement("#clear");
+const STORAGE_KEY = "userQuestion" + new Date().getTime(); // Unique key for each user-submitted question
 
+submitQuestionButton.addEventListener("click", () => {
 
-// Validate all form inputs
+    // Display a validation error message if any required fields are incomplete, or save the new question if valid
+    preventDefault();
+    
+    const newQuestionInput = getElement("#new-question");
+    const newOption1Input = getElement("#new-option-1");
+    const newOption2Input = getElement("#new-option-2");
+    const newOption3Input = getElement("#new-option-3");
+    const newOption4Input = getElement("#new-option-4");
+    const correctAnswerSelect = getElement("#correct-answer-select");
 
+    if (!newQuestionInput.value || !newOption1Input.value || !newOption2Input.value || !newOption3Input.value || !newOption4Input.value || !correctAnswerSelect.value) {
+        errorMessage.textContent = "Please fill in all fields before submitting.";
+        return;
+    }
 
-// Display a validation error message if any required fields are incomplete, or save the new question if valid
+    // Append the new question to localStorage and update the available question pool in memory
+    const formData = new FormData(questionForm);
+    const newQuestion = {
+        question: formData.get("new-question"),
+        options: [
+            formData.get("new-option-1"),
+            formData.get("new-option-2"),
+            formData.get("new-option-3"),
+            formData.get("new-option-4")
+        ],
+        correctAnswer: formData.get("correct-answer-select")
+    };
 
-
-// Append the new question to localStorage and update the available question pool in memory
-
-
-// Clear/reset the form after a successful submission
+    // Clear/reset the form after a successful submission
+    questionForm.reset();
+});
 
 
 // DOM content loaded

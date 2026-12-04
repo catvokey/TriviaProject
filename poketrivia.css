@@ -72,6 +72,16 @@ body {
     border-radius: 999px;
 }
 
+h1 {
+    color: var(--poke-red-dark);
+    font-size: 60pt;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
 h2 {
     margin: 0 0 1.25rem;
     font-size: 1.4rem;
