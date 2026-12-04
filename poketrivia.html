@@ -40,6 +40,7 @@
             </label>
             </div>
         <div class="form-actions">
+            <h3 id="question-error"></h3>
             <button type="button" id="next-question">Next Question</button>
             </div>
         </form>
@@ -53,7 +54,7 @@
 
     <div id="add-question" class="card" hidden>
         <h2 id="add-heading">Add a New Trivia Question</h2>
-
+            
             <form id="add-question-form">
                 <div>
                     <label for="new-question">Question Text</label>
@@ -90,8 +91,10 @@
                         <option value="4">Option D</option>
                     </select>
                 </div>
+                <h3 id="error-message"></h3>
                 <button type="button" id="submit">Save Question to Pool</button>
-                <button type="button" id="clear"></button>
+                <button type="button" id="clear">Clear Form</button>
+                <button type="button" id="close">Close</button>
             </form>
     </div>
 

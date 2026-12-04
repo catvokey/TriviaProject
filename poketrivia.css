@@ -253,3 +253,7 @@ button:active {
     padding: 1rem;
     box-sizing: border-box;
 }
+
+h3 {
+    color: var(--poke-red-dark);
+}

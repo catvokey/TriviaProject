@@ -1,6 +1,6 @@
 const getElement = selector => document.querySelector(selector);
 
-import { base_questions } from "./questions.js";
+import { startingQuestions } from "./questions.js";
 
 const resultsSection = getElement("#results-section");
 const quizSection = getElement("#quiz-section");
@@ -11,8 +11,31 @@ let score = 0;
 let roundQuestions = [];
 
 // Load any user-submitted questions saved in localStorage when the website opens
+/* const testQuestion = [{
+        question: "Which Pokémon is number 001 in the Pokédex?",
+        options: ["Charmander", "Pikachu", "Bulbasaur", "Squirtle"],
+        correctAnswer: "Bulbasaur",
+        image: "./images/bulbasaur-silhouette.png"
+}]; */
+
+// localStorage.setItem("questions", JSON.stringify(testQuestion));
+
+let userQuestions = [];
+
+if (localStorage.getItem("questions")) {
+    userQuestions = JSON.parse(localStorage.getItem("questions"));
+}
 
 // Merge default questions and localStorage questions into the active pool of available trivia questions
+let base_questions = [];
+
+for (const question of startingQuestions) {
+    base_questions.push(question);
+}
+
+for (const question of userQuestions) {
+    base_questions.push(question);
+}
 
 // Start or reset a new trivia playthrough
 // Randomly select 10 unique questions from the available pool so no question repeats during a single playthrough
@@ -33,6 +56,7 @@ function getRandomQuestions(base_questions, count = questionsPerRound) {
 function startNewGame() {
     score = 0;
     currentQuestionIndex = 0;
+    roundQuestions = [];
     roundQuestions = getRandomQuestions(base_questions, questionsPerRound);
     displayCurrentQuestion();
 }
@@ -66,23 +90,29 @@ function checkAnswer(selectedOption) {
 const nextButton = getElement("#next-question");
 let questionNum = getElement("#question-num");
 
-
 nextButton.addEventListener("click", () => {
-    if (currentQuestionIndex < roundQuestions.length - 1) {
-        let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
-        checkAnswer(chosenOption.nextElementSibling.textContent);
-        console.log(score);
-        currentQuestionIndex++;
-        questionNum.textContent = `Question ${currentQuestionIndex + 1} of 10`;
-        chosenOption.checked = false;
-        displayCurrentQuestion();
+    const isSelected = document.querySelector('input[name="trivia-answer"]:checked');
+    const questionError = getElement("#question-error");
+
+    if (isSelected != null) {
+        if (currentQuestionIndex < roundQuestions.length - 1) {
+            let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
+            checkAnswer(chosenOption.nextElementSibling.textContent);
+            currentQuestionIndex++;
+            questionNum.textContent = `Question ${currentQuestionIndex + 1} of 10`;
+            chosenOption.checked = false;
+            displayCurrentQuestion();
+        } else {
+            let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
+            checkAnswer(chosenOption.nextElementSibling.textContent);
+            quizSection.hidden = true;
+            resultsSection.hidden = false;
+            const scoreDisplay = getElement("#correct-total");
+            scoreDisplay.textContent = score;
+        }
     } else {
-        let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
-        checkAnswer(chosenOption.nextElementSibling.textContent);
-        quizSection.hidden = true;
-        resultsSection.hidden = false;
-        const scoreDisplay = getElement("#correct-total");
-        scoreDisplay.textContent = score;
+        //add error message
+        
     }
 });
 
@@ -91,14 +121,19 @@ nextButton.addEventListener("click", () => {
 const playAgainButton = getElement("#play-again");
 
 playAgainButton.addEventListener("click", () => {
+    quizSection.hidden = false;
+    resultsSection.hidden = true;
     startNewGame();
+    let chosenOption = document.querySelector('input[name="trivia-answer"]:checked');
+    chosenOption.checked = false;
+    questionNum.textContent = `Question ${currentQuestionIndex + 1} of 10`;
 });
 
 // Show the form for adding a new question when button is clicked
 const addQuestionButton = getElement("#open-add-question");
+const addQuestion = getElement("#add-question");
 
 addQuestionButton.addEventListener("click", () => {
-    const addQuestion = getElement("#add-question");
     addQuestion.hidden = false;
 });
 
@@ -106,13 +141,10 @@ addQuestionButton.addEventListener("click", () => {
 const submitQuestionButton = getElement("#submit");
 const questionForm = getElement("#add-question-form");
 const clearFormButton = getElement("#clear");
-const STORAGE_KEY = "userQuestion" + new Date().getTime(); // Unique key for each user-submitted question
 
 submitQuestionButton.addEventListener("click", () => {
 
     // Display a validation error message if any required fields are incomplete, or save the new question if valid
-    preventDefault();
-    
     const newQuestionInput = getElement("#new-question");
     const newOption1Input = getElement("#new-option-1");
     const newOption2Input = getElement("#new-option-2");
@@ -120,9 +152,13 @@ submitQuestionButton.addEventListener("click", () => {
     const newOption4Input = getElement("#new-option-4");
     const correctAnswerSelect = getElement("#correct-answer-select");
 
+    const errorMessage = getElement("#error-message");
+
     if (!newQuestionInput.value || !newOption1Input.value || !newOption2Input.value || !newOption3Input.value || !newOption4Input.value || !correctAnswerSelect.value) {
         errorMessage.textContent = "Please fill in all fields before submitting.";
         return;
+    } else {
+        errorMessage.textContent = "";
     }
 
     // Append the new question to localStorage and update the available question pool in memory
@@ -135,11 +171,22 @@ submitQuestionButton.addEventListener("click", () => {
             formData.get("new-option-3"),
             formData.get("new-option-4")
         ],
-        correctAnswer: formData.get("correct-answer-select")
+        correctAnswer: formData.get("correct-answer-select"),
+        image: "./images/bulbasaur-silhouette.png" //find new default img
     };
+
+    userQuestions.push(newQuestion);
+    localStorage.setItem("questions", JSON.stringify(userQuestions));
 
     // Clear/reset the form after a successful submission
     questionForm.reset();
+});
+
+const closeFormButton = getElement("#close");
+
+closeFormButton.addEventListener("click", () => {
+    questionForm.reset();
+    addQuestion.hidden = true;
 });
 
 

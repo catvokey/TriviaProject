@@ -1,6 +1,6 @@
 // Define the base pool of at least 15 trivia questions
 
-export const base_questions = [
+export const startingQuestions = [
 {
     id: 1,
     question: "Which Pokémon is number 001 in the Pokédex?",
