@@ -116,17 +116,17 @@ export const startingQuestions = [
     question: "What Pokémon type can Eevee NOT evolve into?",
     options: ["Poison", "Electric", "Psychic", "Grass"],
     correctAnswer: "Poison",
-    image: "./image/eevee.png"
+    image: "./images/eevee.png"
 },
 {
     question: "In the lore of Pokémon Black and White, what does Zekrom represent?",
     options: ["Knowledge", "Truth", "Ideals", "Fear"],
     correctAnswer: "Ideals",
-    image: "./data/images/zekrom.jpg",
+    image: "./images/zekrom.jpg",
 },
 {
     question: "Although called the Guardian of the Seas, what is Lugia's typing?",
     options: ["Water/Psychic", "Ice/Flying", "Normal/Flying", "Psychic/Flying"],
     correctAnswer: "PsychicFlying",
-    image: "./data/images/lugia.png"
+    image: "./images/lugia.png"
 }]
