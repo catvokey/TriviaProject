@@ -106,7 +106,7 @@ nextButton.addEventListener("click", () => {
         }
     } else {
         //add error message
-        questionError.textContent = "Please select a answer before proceeding";
+        questionError.textContent = "Please select an answer before proceeding";
     }
 });
 
