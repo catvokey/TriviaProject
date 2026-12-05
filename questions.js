@@ -86,47 +86,47 @@ export const startingQuestions = [
     question: "Which Pokémon was the first 'Primal' Pokémon?",
     options: ["Kyogre", "Mewtwo", "Groudon", "Dialga"],
     correctAnswer: "Dialga",
-    image: "./images/primal-dialga"
+    image: "./images/primal-dialga.png"
 },
 {
     question: "Besides Pikachu, what Pokémon had the most cover appearances for Pokémon games? ",
     options: ["Mewtwo", "Eevee", "Charizard", "Lugia"],
     correctAnswer: "Charizard",
-    image: "./images/mega-charizard-y"
+    image: "./images/mega-charizard-y.png"
 },
 {
     question: "Introduced in Pokémon Black 2 and White 2, Zekrom or Reshiram can fuse with what Pokémon?",
     options: ["Kyurem", "Necrozma", "Rayquaza", "Solgaleo"],
     correctAnswer: "Kyurem",
-    image: "./images/white-kyurem",
+    image: "./images/white-kyurem.png",
 },
 {
     question: "Which Pokemon is classified as the Genetic Pokémon?",
     options: ["Deoxys", "Mewtwo", "Genesect", "Mew"],
     correctAnswer: "Mewtwo",
-    image: "./images/mewtwo"
+    image: "./images/mewtwo.png"
 },
 {
     question: "Which Pokémon first introduced Shadow Pokémon?",
     options: ["Pokémon GO", "Pokemon XD: Gale of Darkness", "Pokkén Tournament", "Pokémon Colosseum"],
     correctAnswer: "Pokemon Colosseum",
-    image: "./images/shadow-lugia"
+    image: "./images/shadow-lugia.png"
 },
 {
     question: "What Pokémon type can Eevee NOT evolve into?",
     options: ["Poison", "Electric", "Psychic", "Grass"],
     correctAnswer: "Poison",
-    image: "./image/eevee"
+    image: "./image/eevee.png"
 },
 {
     question: "In the lore of Pokémon Black and White, what does Zekrom represent?",
     options: ["Knowledge", "Truth", "Ideals", "Fear"],
     correctAnswer: "Ideals",
-    image: "./data/images/zekrom",
+    image: "./data/images/zekrom.jpg",
 },
 {
     question: "Although called the Guardian of the Seas, what is Lugia's typing?",
     options: ["Water/Psychic", "Ice/Flying", "Normal/Flying", "Psychic/Flying"],
     correctAnswer: "PsychicFlying",
-    image: "./data/images/lugia"
+    image: "./data/images/lugia.png"
 }]
